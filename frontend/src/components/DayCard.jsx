@@ -13,31 +13,31 @@ export default function StopCard({
 }) {
   const [expanded, setExpanded] = useState(false);
   const [imgError, setImgError] = useState(false);
-  const meta = metaFor(stop.category);
+  const meta = metaFor(stop?.category);
 
   return (
     <div className="stop-card" style={{ "--stop-color": meta.color }}>
       <div className="stop-card__media">
         {!imgError ? (
           <img
-            src={stopImageUrl(stop.name, destination)}
-            alt={stop.name}
+            src={stopImageUrl(stop?.name, destination)}
+            alt={stop?.name}
             loading="lazy"
             onError={() => setImgError(true)}
           />
         ) : (
           <div className="stop-card__media-fallback">{meta.emoji}</div>
         )}
-        <span className="stop-card__badge">{meta.emoji} {stop.category}</span>
+        <span className="stop-card__badge">{meta.emoji} {stop?.category}</span>
       </div>
 
       <div className="stop-card__body">
         <div className="stop-card__header" onClick={() => setExpanded((v) => !v)}>
           <div>
-            <p className="stop-card__name">{stop.name}</p>
+            <p className="stop-card__name">{stop?.name}</p>
             <p className="stop-card__meta">
-              {stop.time && <span>🕐 {stop.time}</span>}
-              {stop.duration && <span> · ⏱ {stop.duration}</span>}
+              {stop?.time && <span>🕐 {stop?.time}</span>}
+              {stop?.duration && <span> · ⏱ {stop?.duration}</span>}
             </p>
           </div>
           <button
@@ -52,8 +52,8 @@ export default function StopCard({
           </button>
         </div>
 
-        {expanded && stop.description && (
-          <p className="stop-card__description">{stop.description}</p>
+        {expanded && stop?.description && (
+          <p className="stop-card__description">{stop?.description}</p>
         )}
 
         <div className="stop-card__controls">

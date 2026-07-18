@@ -61,8 +61,8 @@ export function useTripPlanner() {
       setItinerary(normalized);
       setStatus("success");
     } catch (err) {
-      if (thisRequestId !== requestIdRef.current) return; // stale, ignore
-      if (err.name === "AbortError") return; // we cancelled it ourselves, not a user-facing error
+      if (thisRequestId !== requestIdRef.current) return; 
+      if (err.name === "AbortError") return; 
       setStatus("error");
       setErrorMessage(err.message || "Unexpected error. Please try again.");
     }
@@ -82,4 +82,6 @@ export function useTripPlanner() {
   }, []);
 
   return { status, itinerary, errorMessage, planTrip, retry, reset, setItinerary };
+
+  console.log("Trip Response:", response.data);
 }
