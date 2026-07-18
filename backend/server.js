@@ -11,6 +11,11 @@ app.use(express.json({ limit: "1mb" }));
 const PORT = process.env.PORT || 3001;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const UNSPLASH_ACCESS_KEY = process.env.UNSPLASH_ACCESS_KEY;
+const UNSPLASH_URL = "https://api.unsplash.com/search/photos";
+
+const imageCache = new Map();
+const CACHE_TTL_MS=1000*60*60;
 
 const MODEL = "llama-3.3-70b-versatile";
 
@@ -88,7 +93,7 @@ function validateShape(data) {
       if (typeof stop.name !== "string" || !stop.name.trim())
         return `A stop on day ${day.day} is missing a 'name'.`;
       if (!ALLOWED_CATEGORIES.includes(stop.category)) {
-        // Don't hard-fail on this - normalize instead, it's a common small drift.
+        
         stop.category = "other";
       }
     }
@@ -193,8 +198,45 @@ app.post("/api/plan-trip", async (req, res) => {
   }
 });
 
+app.get("/api/image", async (req, res) => {
+  const q = (req.query.q || "").toString().trim();
+  if (!q) {
+    return res.status(400).json({ error: "invalid_request", message: "Missing query." });
+  }
+ 
+  // No key configured - fail soft. Frontend falls back to a gradient, no error shown to user.
+  if (!UNSPLASH_ACCESS_KEY) {
+    return res.json({ url: null, reason: "no_key" });
+  }
+ 
+  const cached = imageCache.get(q);
+  if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+    return res.json({ url: cached.url });
+  }
+ 
+  try {
+    const params = new URLSearchParams({ query: q, per_page: "1", orientation: "landscape" });
+    const response = await fetch(`${UNSPLASH_URL}?${params.toString()}`, {
+      headers: { Authorization: `Client-ID ${UNSPLASH_ACCESS_KEY}` },
+    });
+ 
+    if (!response.ok) {
+      // Rate-limited (403) or bad key (401) etc - still fail soft, don't break the UI.
+      return res.json({ url: null, reason: "upstream_error" });
+    }
+ 
+    const data = await response.json();
+    const url = data?.results?.[0]?.urls?.small || null;
+    imageCache.set(q, { url, timestamp: Date.now() });
+    return res.json({ url });
+  } catch (err) {
+    console.error("Unsplash fetch failed:", err.message);
+    return res.json({ url: null, reason: "network_error" });
+  }
+});
+ 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
-
+ 
 app.listen(PORT, () => {
   console.log(`Trip planner backend running on http://localhost:${PORT}`);
 });

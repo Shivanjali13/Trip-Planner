@@ -42,8 +42,8 @@ export default function App() {
   return (
     <div className="app">
       <header className="app__header">
-        <h1>🌍 AI Trip Planner</h1>
-        <p>Tell it about your trip. Get a real, editable itinerary - not a chat log.</p>
+        <h1> AI Trip Planner 🛫</h1>
+        <p>Tell us about your trip, you will get a real and editable itinerary.</p>
       </header>
 
       <main className="app__main">
@@ -65,7 +65,7 @@ export default function App() {
       </main>
 
       <footer className="app__footer">
-        <p>Built for a frontend internship project · Powered by Groq</p>
+        <p>New Trip. Let's plan!😎</p>
       </footer>
     </div>
   );

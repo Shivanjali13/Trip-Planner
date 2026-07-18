@@ -12,6 +12,7 @@ details, remove stops you don't want, and reorder stops within a day.
   reaches the browser)
 - **AI:** Groq API (`llama-3.3-70b-versatile`), called with
   `response_format: { type: "json_object" }` for structured JSON output
+- **Images:** Unsplash API used to add images of the places to visit.
 
 ## Folder structure
 
@@ -137,6 +138,6 @@ This project used AI in two ways:
     Implementation, integration, testing, and final design decisions were completed with full understanding.
  ### 2. AI in the application
         -> The application integrates the Groq API to generate personalized travel itineraries based on user preferences, including destinations, trip duration, interests, and budget.
-        
+
 ## Time spent
 Approximately 6 hours.
