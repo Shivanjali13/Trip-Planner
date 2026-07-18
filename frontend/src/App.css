@@ -1,0 +1,379 @@
+.app {
+  min-height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 35%, #f093fb 70%, #f5576c 100%);
+  background-attachment: fixed;
+  padding: 24px 16px 60px;
+}
+
+.app__header {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  text-align: center;
+  color: white;
+}
+
+.app__header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 0 0 8px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.app__header p {
+  margin: 0;
+  opacity: 0.95;
+  font-size: 1rem;
+}
+
+.app__main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.app__footer {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  margin-top: 40px;
+}
+
+/* --- Trip Form --- */
+
+.trip-form {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.trip-form__label {
+  font-weight: 700;
+  color: #4a2c8c;
+  font-size: 0.95rem;
+}
+
+.trip-form__textarea {
+  border: 2px solid #e4d9ff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 70px;
+  transition: border-color 0.2s;
+}
+
+.trip-form__textarea:focus {
+  outline: none;
+  border-color: #9b5de5;
+}
+
+.trip-form__button {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #ff6b6b, #f093fb);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 6px 16px rgba(240, 100, 150, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.trip-form__button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(240, 100, 150, 0.5);
+}
+
+.trip-form__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.trip-form__button--ghost {
+  background: white;
+  color: #764ba2;
+  border: 2px solid #764ba2;
+  box-shadow: none;
+}
+
+/* --- State cards (loading/error/empty) --- */
+
+.state-card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 20px;
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.state-card__emoji {
+  font-size: 2.5rem;
+  margin: 0 0 8px;
+}
+
+.state-card__title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+  color: #333;
+}
+
+.state-card__message {
+  color: #666;
+  margin: 0 0 16px;
+}
+
+.state-card--loading p {
+  color: #764ba2;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border: 5px solid #e4d9ff;
+  border-top-color: #9b5de5;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Itinerary --- */
+
+.itinerary__header {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.itinerary__header h2 {
+  margin: 0 0 4px;
+  color: #4a2c8c;
+  font-size: 1.6rem;
+}
+
+.itinerary__summary {
+  margin: 0 0 6px;
+  color: #555;
+}
+
+.itinerary__stats {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9b5de5;
+  font-weight: 700;
+}
+
+.itinerary__days {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- Day card --- */
+
+.day-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.day-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.day-card__day-pill {
+  background: linear-gradient(135deg, #4d96ff, #9b5de5);
+  color: white;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.day-card__header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.day-card__empty {
+  color: #999;
+  font-style: italic;
+}
+
+.day-card__stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* --- Stop card --- */
+
+.stop-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  border: 2px solid #f0eefc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.stop-card:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.stop-card__media {
+  position: relative;
+  height: 130px;
+  background: #f5f5f5;
+}
+
+.stop-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stop-card__media-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #f5f7ff, #eee4ff);
+}
+
+.stop-card__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--stop-color, #ff9f45);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: capitalize;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.stop-card__body {
+  padding: 12px 14px 14px;
+}
+
+.stop-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.stop-card__name {
+  margin: 0;
+  font-weight: 700;
+  color: #2d2d2d;
+  font-size: 1rem;
+}
+
+.stop-card__meta {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.stop-card__expand-btn {
+  background: #f0eefc;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: #764ba2;
+}
+
+.stop-card__description {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.45;
+}
+
+.stop-card__controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.icon-btn {
+  border: none;
+  background: #f5f5f7;
+  color: #444;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: #e4d9ff;
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.icon-btn--danger:hover:not(:disabled) {
+  background: #ffd6d6;
+  color: #d63031;
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 560px) {
+  .app {
+    padding: 16px 10px 40px;
+  }
+
+  .trip-form__button {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .itinerary__header {
+    flex-direction: column;
+  }
+
+  .day-card__stops {
+    grid-template-columns: 1fr;
+  }
+}
