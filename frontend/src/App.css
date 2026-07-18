@@ -1,3 +1,12 @@
+:root {
+  /* Tell Chrome/Edge this page has its own deliberate light theme, so their
+     experimental "auto-darken web pages" feature doesn't repaint text to
+     match a background it can't see (this is what was making stop names
+     disappear - the photo/gradient background wasn't being recolored but
+     nested text underneath was). */
+  color-scheme: light only;
+}
+
 .app {
   min-height: 100%;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 35%, #f093fb 70%, #f5576c 100%);
@@ -248,81 +257,81 @@
 
 .stop-card__media {
   position: relative;
-  height: 130px;
-  background: #f5f5f5;
-}
-
-.stop-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.stop-card__media-fallback {
-  width: 100%;
-  height: 100%;
+  height: 150px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, #f5f7ff, #eee4ff);
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.stop-card__big-emoji {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-size: 2.6rem;
+  opacity: 0.5;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
 .stop-card__badge {
   position: absolute;
   top: 8px;
   left: 8px;
-  background: var(--stop-color, #ff9f45);
-  color: white;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff !important;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
   text-transform: capitalize;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+/* Solid scrim so name/time are legible no matter what's behind them. */
+.stop-card__overlay {
+  position: relative;
+  width: 100%;
+  padding: 24px 12px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 10%, rgba(0, 0, 0, 0) 100%);
+}
+
+.stop-card__overlay .stop-card__name {
+  margin: 0;
+  font-weight: 800;
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.stop-card__overlay .stop-card__meta {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #f1f1f1 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .stop-card__body {
-  padding: 12px 14px 14px;
+  padding: 10px 14px 14px;
 }
 
-.stop-card__header {
+.stop-card__expand-row {
+  width: 100%;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.stop-card__name {
-  margin: 0;
-  font-weight: 700;
-  color: #2d2d2d;
-  font-size: 1rem;
-}
-
-.stop-card__meta {
-  margin: 4px 0 0;
-  font-size: 0.8rem;
-  color: #888;
-}
-
-.stop-card__expand-btn {
-  background: #f0eefc;
+  align-items: center;
+  background: #f5f2ff;
   border: none;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  font-size: 0.7rem;
-  color: #764ba2;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #764ba2 !important;
 }
 
 .stop-card__description {
-  margin: 10px 0 0;
+  margin: 10px 2px 0;
   font-size: 0.88rem;
-  color: #555;
+  color: #444 !important;
   line-height: 1.45;
 }
 
